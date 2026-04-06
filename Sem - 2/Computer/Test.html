@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Computer Revision Quiz - Std 6</title>
+    <style>
+        * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background-color: #f0f8ff; margin: 0; padding: 20px; color: #333; }
+        .container { max-width: 950px; margin: 0 auto; background-color: white; padding: 30px; border-radius: 10px; box-shadow: 0 0 15px rgba(0, 0, 0, 0.1); }
+        h1 { text-align: center; color: #2c3e50; margin-bottom: 10px; border-bottom: 2px solid #3498db; padding-bottom: 10px; }
+        p.school { text-align: center; font-weight: bold; color: #7f8c8d; margin-bottom: 30px; }
+        .question { margin-bottom: 20px; padding: 15px; background-color: #f9f9f9; border-radius: 5px; border-left: 4px solid #3498db; }
+        .options label { display: block; margin-bottom: 8px; cursor: pointer; transition: 0.2s; }
+        .options label:hover { color: #3498db; }
+        button { display: block; width: 220px; margin: 30px auto; padding: 15px; background-color: #3498db; color: white; border: none; border-radius: 5px; font-size: 18px; cursor: pointer; }
+        #results { display: none; margin-top: 30px; padding: 20px; background-color: #f9f9f9; border-radius: 5px; border-left: 4px solid #2ecc71; }
+        .score { text-align: center; font-size: 28px; font-weight: bold; margin-bottom: 20px; }
+        .result-item { margin-bottom: 15px; padding: 10px; border-radius: 5px; border-left: 3px solid #ccc; }
+        .correct-bg { background-color: #e8f5e9; border-left-color: #2e7d32; }
+        .incorrect-bg { background-color: #ffebee; border-left-color: #c62828; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🧠 Computer Revision Quiz – Std 6</h1>
+        <p class="school">F. D. English Primary School, Jamalpur (2025-26)</p>
+        
+        <form id="quiz-form">
+            <div id="quiz-container"></div>
+            <button type="button" id="submit-btn">Submit 80 Questions</button>
+        </form>
+        
+        <div id="results">
+            <div class="score">Your Score: <span id="score-val">0</span>/80</div>
+            <div id="result-details"></div>
+        </div>
+    </div>
+
+    <script>
+        const quizData = [
+            {q: "A computer is an electronic machine, will do exactly as it told to do.", opts: ["Computer", "Video games", "Mobile", "Remote"], ans: 0},
+            {q: "How many main features of the computer?", opts: ["6", "5", "7", "8"], ans: 0},
+            {q: "A computer can store/recall a large amount of data.", opts: ["Store", "Recall", "Delete", "A and B"], ans: 3},
+            {q: "The ______ is the earliest calculating device.", opts: ["Abacus", "Napier's Bones", "Analytical Engine", "None"], ans: 0},
+            {q: "______ was a set of roads carved from bones.", opts: ["Slide Rule", "Napier's Bone", "Abacus", "Differences Engine"], ans: 1},
+            {q: "In 1642, ______ developed the first basic calculator.", opts: ["Leibniz", "Charles Babbage", "Blaise Pascal", "Jonvon Pascal"], ans: 2},
+            {q: "Blaise Pascal invented a mechanical calculating machine called the:", opts: ["Blaiser", "Vacuum tube", "Pascaline", "Slide rule"], ans: 2},
+            {q: "In 1822 Charles Babbage designed and built a model called:", opts: ["Abacus", "Differences Engine", "Analytical Engine", "ENIAC"], ans: 1},
+            {q: "Who is known as father of modern day computer?", opts: ["Charles Babbage", "Blaise Pascal", "Jon von Pascal", "William"], ans: 0},
+            {q: "In 1946 I.P. Eckert and John W. Mouchly invented giant ENIAC machine.", opts: ["1964", "1946", "1942", "1947"], ans: 1},
+            {q: "ENIAC was the first machine to use large number of:", opts: ["Transistors", "Microprocessor", "Vacuum tubes", "ICs"], ans: 2},
+            {q: "ENIAC had ______ input-output.", opts: ["Save card", "Punched card", "Input/Output Card", "Store Card"], ans: 1},
+            {q: "How many generation computer hardware are there?", opts: ["4", "5", "6", "7"], ans: 1},
+            {q: "In second-generation computers, vacuum tubes were replaced by:", opts: ["Transistors", "ICs", "Silicon Chips", "AI"], ans: 0},
+            {q: "The ______ generations computers were called personal computers.", opts: ["Fifth", "First", "Third", "Fourth"], ans: 3},
+            {q: "______ are used in weather forecasting.", opts: ["Mini", "Mainframe", "Mini computer", "Super computers"], ans: 3},
+            {q: "______ computers used in large industries.", opts: ["Super computers", "Mainframe", "Mini computer", "PCs"], ans: 1},
+            {q: "A group of files of similar type is called a:", opts: ["Folder", "Directory", "File", "Menu"], ans: 0},
+            {q: "A collection of data stored as one unit is called a:", opts: ["Folder", "Directory", "File", "Menu"], ans: 2},
+            {q: "To rename a file, click on ______ in the context menu.", opts: ["Rename", "Delete", "Change", "Shortcut"], ans: 0},
+            {q: "To delete a file select file press ______ key from keyboard.", opts: ["Del", "ALT", "Enter", "Shift"], ans: 0},
+            {q: "A file that is deleted is sent to the:", opts: ["Folder", "Trash", "Dustbin", "Sub folder"], ans: 1},
+            {q: "The cut, copy, paste tools are found on the ______ menu.", opts: ["File", "Edit", "Tools", "All of these"], ans: 1},
+            {q: "What is the name of the default file browser in UBUNTU?", opts: ["Notorious", "Nautilus", "Notirus", "Nautirus"], ans: 1},
+            {q: "Which of the following bar is available in Nautilus file browser?", opts: ["Menu bar", "Tool bar", "Status bar", "All of these"], ans: 3},
+            {q: "Press ______ key of keyboard to remove selected files or folder.", opts: ["CTRL", "Backspace", "Delete", "Spacebar"], ans: 2},
+            {q: "Which of the following folder acts as dustbin?", opts: ["Trash", "Network", "Home", "All of these"], ans: 0},
+            {q: "What is the shortcut key to rename the selected file or directory?", opts: ["CTRL+1", "F1", "F2", "F3"], ans: 2},
+            {q: "The shortcut key for copy option is:", opts: ["CTRL+V", "CTRL+C", "CTRL+X", "CTRL+Z"], ans: 1},
+            {q: "The shortcut key for cut option is:", opts: ["CTRL+V", "CTRL+C", "CTRL+X", "CTRL+Z"], ans: 2},
+            {q: "A horizontal bar at the top of the UBUNTU screen is known as:", opts: ["Bottom panel", "Desktop", "Top Panel", "None"], ans: 2},
+            {q: "A horizontal bar at the bottom of the UBUNTU screen is known as:", opts: ["Bottom panel", "Desktop", "Top Panel", "None"], ans: 0},
+            {q: "The part of the screen seen between top panel and bottom panel:", opts: ["Notification Area", "Me Menu", "Desktop", "Session Menu"], ans: 2},
+            {q: "Right clicking an item brings up:", opts: ["Context menu", "Global menu", "Tool trip", "System menu"], ans: 0},
+            {q: "Which of the following is not a menu in top panel under Ubuntu?", opts: ["Application", "Places", "Preferences", "System"], ans: 2},
+            {q: "Which of the following is used as word processor?", opts: ["Impress", "Calc", "Writer", "None"], ans: 2},
+            {q: "Which of the following is used for preparing presentation?", opts: ["Impress", "Calc", "Writer", "None"], ans: 0},
+            {q: "The rightmost item on the top panel is the:", opts: ["Session", "Me", "Application", "System menu"], ans: 0},
+            {q: "The bottom panel has ______ icon on the left side.", opts: ["Show Desktop", "Me", "Application", "System menu"], ans: 0},
+            {q: "______ program of openoffice.org facilitates creation of presentation.", opts: ["Writer", "Calc", "Impress", "Math"], ans: 2},
+            {q: "______ option is not available on presentation wizard.", opts: ["Empty Presentation", "From Template", "Open New", "Open existing"], ans: 2},
+            {q: "______ is not a part of the main impress window.", opts: ["Slide pane", "work pane", "workspace", "Tasks pane"], ans: 1},
+            {q: "Smaller pictures of the slide displayed in slides pane are called:", opts: ["Thumbnail", "Icon", "Tiles", "Content"], ans: 0},
+            {q: "By default slide names are:", opts: ["T1,T2", "N1, N2", "Slide1, Slide 2", "Title1, Title2"], ans: 2},
+            {q: "Which of the following is not a section of tasks pane?", opts: ["Master page", "Layouts", "Custom view", "Custom animation"], ans: 2},
+            {q: "Which provides slide formatting and designing master?", opts: ["Custom animation", "Table design", "Layouts", "Master page"], ans: 3},
+            {q: "Which of the following provides slide layout?", opts: ["Custom animation", "Table design", "Layouts", "Master page"], ans: 2},
+            {q: "Which of the following option offers standard table style?", opts: ["Table Design", "Master Pages", "Layouts", "Custom animation"], ans: 0},
+            {q: "The default time interval for slide transition is:", opts: ["1 minute", "1 hour", "1 second", "2 second"], ans: 2},
+            {q: "The third and central part of the screen is called:", opts: ["Workspace", "Slides pane", "Task pane", "Master page"], ans: 0},
+            {q: "Which view generally used for creating slides?", opts: ["Normal", "Notes", "Outline", "Slide sorter"], ans: 0},
+            {q: "Which view is used to add notes a slide?", opts: ["Handout", "Normal", "Notes", "Outline"], ans: 2},
+            {q: "Which is used to group multiple page or a single page at print?", opts: ["Notes", "Slide Transition", "Handout view", "Slide sorter view"], ans: 2},
+            {q: "______ contains all of the slide thumbnail.", opts: ["Slide sorter view", "Hand out view", "Slide pane", "Slide sorter view"], ans: 2},
+            {q: "The maximum number of slides per row in slide sorter view:", opts: ["10", "12", "15", "16"], ans: 2},
+            {q: "How many ways a new slide can be add to the presentation?", opts: ["2", "3", "4", "5"], ans: 1},
+            {q: "There are ______ pre-define slide masters exists in impress.", opts: ["25", "12", "28", "15"], ans: 2},
+            {q: "______ means running a presentation.", opts: ["Custom animation", "Slide transitions", "Slide show", "None"], ans: 2},
+            {q: "Which of the following key is used to run the slide show?", opts: ["F5", "F4", "F3", "F6"], ans: 0},
+            {q: "Presenting folder contains ______ folders.", opts: ["100", "20", "200", "2"], ans: 3},
+            {q: "A computer work on ______ to generate information.", opts: ["Input", "Output", "Process", "None"], ans: 2},
+            {q: "Computer has ______ features.", opts: ["5 Stars", "V-starts", "M-Stars", "6 (M-Stars)"], ans: 3},
+            {q: "The ENIAC built using:", opts: ["Transistors", "Microprocessor", "Vacuum Tubes", "ICs"], ans: 2},
+            {q: "The first generation computer used:", opts: ["Vacuum Tubes", "Transistors", "ICs", "AI"], ans: 0},
+            {q: "Third generation computer used ______ instead of transistors.", opts: ["Vacuume Tubes", "ICs", "Radio", "AI"], ans: 1},
+            {q: "Fourth generation computers used large scale ICs called ______.", opts: ["ICs", "Cls", "Sis", "VLSI (Als)"], ans: 3},
+            {q: "The full form of PC is:", opts: ["Private Computer", "Personal Computer", "Publish Computer", "None"], ans: 1},
+            {q: "To create new folder click on File -> New:", opts: ["folder", "File", "Document", "None"], ans: 0},
+            {q: "To create new file click on File -> New:", opts: ["folder", "File", "Document", "None"], ans: 1},
+            {q: "______ option of places menu is used to store video file.", opts: ["Music", "Picture", "Video", "Download"], ans: 2},
+            {q: "When you switch on the computer, after few minutes you see:", opts: ["Login", "Logout", "Home", "None"], ans: 0},
+            {q: "______ application is used for creating/editing plain text file.", opts: ["Gedit", "Graphics", "Calc", "None"], ans: 0},
+            {q: "______ application is used for capturing current screen display.", opts: ["Gedit", "Terminal", "Take screen shot", "None"], ans: 2},
+            {q: "File delete from the nautilus file browser go into:", opts: ["Recycle bin", "Trash", "Home", "None"], ans: 1},
+            {q: "Using ______ one can apply animation effect to objects in slide.", opts: ["Master page", "Custom animation", "Table design", "Layout"], ans: 1},
+            {q: "The status bar is located at the ______ of the window.", opts: ["Left", "Right", "Top", "Bottom"], ans: 3},
+            {q: "______ bar is placed below the menu bar.", opts: ["Formatting", "Title", "Standard", "Status"], ans: 2},
+            {q: "The presentation will be saved with ______ extensions.", opts: [".odt", ".odp", ".doc", "None"], ans: 1},
+            {q: "In impress there are ______ ways to open existing presentation.", opts: ["One", "Three", "Two", "four"], ans: 2},
+            {q: "______ closes the document without saving.", opts: ["Save", "Don't Save", "Cancel", "close"], ans: 1}
+        ];
+
+        // --- RANDOMIZATION LOGIC ---
+    // Fisher-Yates (Knuth) Shuffle Algorithm
+    function shuffle(array) {
+        let currentIndex = array.length, randomIndex;
+        while (currentIndex != 0) {
+            randomIndex = Math.floor(Math.random() * currentIndex);
+            currentIndex--;
+            [array[currentIndex], array[randomIndex]] = [array[randomIndex], array[currentIndex]];
+        }
+        return array;
+    }
+
+    // Shuffle the 80 questions before rendering
+    const shuffledQuestions = shuffle([...quizData]);
+
+    const container = document.getElementById('quiz-container');
+    
+    // Render the shuffled questions
+    shuffledQuestions.forEach((item, idx) => {
+        const div = document.createElement('div');
+        div.className = 'question';
+        div.innerHTML = `<p><strong>${idx + 1}. ${item.q}</strong></p>
+            <div class="options">
+                ${item.opts.map((opt, i) => `
+                    <label>
+                        <input type="radio" name="q${idx}" value="${i}"> 
+                        ${String.fromCharCode(97+i)}) ${opt}
+                    </label>`).join('')}
+            </div>`;
+        container.appendChild(div);
+    });
+
+    document.getElementById('submit-btn').addEventListener('click', function() {
+        let score = 0;
+        const details = document.getElementById('result-details');
+        details.innerHTML = '';
+        
+        // Validation logic using the shuffled array
+        shuffledQuestions.forEach((item, idx) => {
+            const selected = document.querySelector(`input[name="q${idx}"]:checked`);
+            const userAns = selected ? parseInt(selected.value) : -1;
+            const correct = userAns === item.ans;
+            if(correct) score++;
+            
+            const resDiv = document.createElement('div');
+            resDiv.className = `result-item ${correct ? 'correct-bg' : 'incorrect-bg'}`;
+            resDiv.innerHTML = `<strong>${idx+1}.</strong> ${item.q}<br>
+                Your answer: ${userAns === -1 ? "Not answered" : item.opts[userAns]}<br>
+                Correct answer: ${item.opts[item.ans]}`;
+            details.appendChild(resDiv);
+        });
+        
+        document.getElementById('score-val').innerText = score;
+        document.getElementById('results').style.display = 'block';
+        window.scrollTo({ top: document.getElementById('results').offsetTop, behavior: 'smooth' });
+    });
+    </script>
+</body>
+</html>
