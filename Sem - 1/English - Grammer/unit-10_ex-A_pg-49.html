@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>English Grammar Quiz - Verb Forms</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background: linear-gradient(135deg, #e3f2fd, #f3e5f5);
+            margin: 0;
+            padding: 20px;
+            color: #333;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #3498db;
+        }
+        h1 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-size: 2.2rem;
+        }
+        .subtitle {
+            color: #7f8c8d;
+            font-size: 1.1rem;
+        }
+        h2 {
+            color: #2980b9;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 8px;
+            margin-top: 30px;
+            font-size: 1.5rem;
+        }
+        .section {
+            margin-bottom: 30px;
+            padding: 20px;
+            background-color: #f8f9fa;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+        .question {
+            margin-bottom: 20px;
+            padding: 15px;
+            background-color: white;
+            border-radius: 8px;
+            border-left: 5px solid #3498db;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+        .question-number {
+            font-weight: bold;
+            color: #2980b9;
+            margin-right: 5px;
+        }
+        .options label {
+            display: block;
+            margin-bottom: 10px;
+            padding: 8px 12px;
+            background-color: #f1f8ff;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        .options label:hover {
+            background-color: #e3f2fd;
+        }
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 30px;
+        }
+        button {
+            padding: 12px 25px;
+            background-color: #3498db;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.2s;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        button:hover {
+            background-color: #2980b9;
+            transform: translateY(-2px);
+        }
+        #reset-btn {
+            background-color: #e74c3c;
+        }
+        #reset-btn:hover {
+            background-color: #c0392b;
+        }
+        #results {
+            display: none;
+            margin-top: 30px;
+            padding: 25px;
+            background-color: #f8f9fa;
+            border-radius: 10px;
+            border-left: 5px solid #2ecc71;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        .correct {
+            color: #27ae60;
+        }
+        .incorrect {
+            color: #e74c3c;
+        }
+        .score {
+            text-align: center;
+            font-size: 1.8rem;
+            font-weight: bold;
+            margin: 20px 0;
+            color: #2c3e50;
+        }
+        .result-item {
+            margin-bottom: 15px;
+            padding: 12px;
+            border-radius: 8px;
+        }
+        .result-correct {
+            background-color: rgba(39, 174, 96, 0.1);
+            border-left: 3px solid #27ae60;
+        }
+        .result-incorrect {
+            background-color: rgba(231, 76, 60, 0.1);
+            border-left: 3px solid #e74c3c;
+        }
+        .progress-bar {
+            height: 10px;
+            background-color: #ecf0f1;
+            border-radius: 5px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+        .progress {
+            height: 100%;
+            background-color: #2ecc71;
+            width: 0%;
+            transition: width 0.5s;
+        }
+        @media (max-width: 768px) {
+            .container {
+                padding: 15px;
+            }
+            h1 {
+                font-size: 1.8rem;
+            }
+            .buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📝 English Grammar Quiz - Verb Forms</h1>
+            <p class="subtitle">Tick the correct forms of the verbs to fill in the blanks.</p>
+        </header>
+        
+        <form id="quiz-form">
+            <div class="section">
+                <h2>Multiple Choice Questions</h2>
+                <div id="mcq-section"></div>
+            </div>
+            
+            <div class="buttons">
+                <button type="button" id="submit-btn">Submit Quiz</button>
+                <button type="button" id="reset-btn">Reset Quiz</button>
+            </div>
+        </form>
+        
+        <div id="results">
+            <div class="score">Your Score: <span id="score-value">0</span>/<span id="total-questions">0</span></div>
+            <div class="progress-bar">
+                <div class="progress" id="progress-bar"></div>
+            </div>
+            <h2>Detailed Results:</h2>
+            <div id="result-details"></div>
+        </div>
+    </div>
+
+    <script>
+        // Quiz data based on the provided PDF
+        const quizData = {
+            mcq: [
+                {q: "Sumaira and Sheena ____ good speakers.", opts:["are", "is"], ans:0},
+                {q: "The referee ____ not blown the whistle yet.", opts:["has", "have"], ans:0},
+                {q: "The policemen ____ investigating the case.", opts:["are", "is"], ans:0},
+                {q: "Our auditorium ____ well lit.", opts:["is", "are"], ans:0},
+                {q: "The acrobats ____ not yet performed.", opts:["had", "have"], ans:1}
+            ]
+        };
+
+        // Function to shuffle array (Fisher-Yates algorithm)
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+            return array;
+        }
+
+        // Shuffle MCQ questions
+        const shuffledMCQ = shuffleArray([...quizData.mcq]);
+
+        // Render MCQ section
+        const mcqSection = document.getElementById('mcq-section');
+        shuffledMCQ.forEach((item, index) => {
+            const questionDiv = document.createElement('div');
+            questionDiv.className = 'question';
+            questionDiv.innerHTML = `<p><span class="question-number">${index + 1}.</span> ${item.q}</p>`;
+            
+            const optionsDiv = document.createElement('div');
+            optionsDiv.className = 'options';
+            
+            item.opts.forEach((option, optIndex) => {
+                const label = document.createElement('label');
+                label.innerHTML = `<input type="radio" name="mcq_${index}" value="${optIndex}"> ${String.fromCharCode(97 + optIndex)}) ${option}`;
+                optionsDiv.appendChild(label);
+            });
+            
+            questionDiv.appendChild(optionsDiv);
+            mcqSection.appendChild(questionDiv);
+        });
+
+        // Submit button functionality
+        document.getElementById('submit-btn').addEventListener('click', function() {
+            let score = 0;
+            let totalQuestions = 0;
+            const resultDetails = document.getElementById('result-details');
+            resultDetails.innerHTML = '';
+            
+            // Check MCQ answers
+            shuffledMCQ.forEach((item, index) => {
+                totalQuestions++;
+                const selectedOption = document.querySelector(`input[name="mcq_${index}"]:checked`);
+                const userAnswer = selectedOption ? parseInt(selectedOption.value) : null;
+                
+                const resultItem = document.createElement('div');
+                resultItem.className = 'result-item';
+                
+                if (userAnswer === item.ans) {
+                    score++;
+                    resultItem.className += ' result-correct';
+                    resultItem.innerHTML = `<p class="correct"><strong>Question ${index + 1}: Correct!</strong><br>${item.q}</p>`;
+                } else {
+                    resultItem.className += ' result-incorrect';
+                    const correctAnswer = item.opts[item.ans];
+                    resultItem.innerHTML = `<p class="incorrect"><strong>Question ${index + 1}: Incorrect.</strong><br>${item.q}<br>
+                    <small><b>Your answer:</b> ${selectedOption ? item.opts[userAnswer] : 'Not answered'}<br>
+                    <b>Correct answer:</b> ${correctAnswer}</small></p>`;
+                }
+                
+                resultDetails.appendChild(resultItem);
+            });
+            
+            // Display results
+            document.getElementById('score-value').textContent = score;
+            document.getElementById('total-questions').textContent = totalQuestions;
+            const percentage = totalQuestions > 0 ? (score / totalQuestions) * 100 : 0;
+            document.getElementById('progress-bar').style.width = `${percentage}%`;
+            document.getElementById('results').style.display = 'block';
+            
+            // Scroll to results
+            document.getElementById('results').scrollIntoView({ behavior: 'smooth' });
+        });
+
+        // Reset button functionality
+        document.getElementById('reset-btn').addEventListener('click', function() {
+            document.getElementById('quiz-form').reset();
+            document.getElementById('results').style.display = 'none';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Science Quiz - Fill in the Blanks</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background: linear-gradient(135deg, #e3f2fd, #f3e5f5);
+            margin: 0;
+            padding: 20px;
+            color: #333;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #3498db;
+        }
+        h1 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-size: 2.2rem;
+        }
+        .subtitle {
+            color: #7f8c8d;
+            font-size: 1.1rem;
+        }
+        h2 {
+            color: #2980b9;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 8px;
+            margin-top: 30px;
+            font-size: 1.5rem;
+        }
+        .section {
+            margin-bottom: 30px;
+            padding: 20px;
+            background-color: #f8f9fa;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+        .question {
+            margin-bottom: 25px;
+            padding: 15px;
+            background-color: white;
+            border-radius: 8px;
+            border-left: 5px solid #3498db;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+        .question-number {
+            font-weight: bold;
+            color: #2980b9;
+            margin-right: 5px;
+        }
+        .blank-space {
+            display: inline-block;
+            width: 200px;
+            height: 35px;
+            margin: 0 5px;
+            border-bottom: 2px dashed #3498db;
+            vertical-align: middle;
+        }
+        .answer-input {
+            display: inline-block;
+            width: 200px;
+            margin: 0 5px;
+            padding: 8px 12px;
+            border: 1px solid #3498db;
+            border-radius: 4px;
+            background-color: #f1f8ff;
+            font-size: 1rem;
+        }
+        .answer-input:focus {
+            outline: none;
+            border-color: #2980b9;
+            background-color: #e3f2fd;
+            box-shadow: 0 0 0 2px rgba(52, 152, 219, 0.2);
+        }
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 30px;
+        }
+        button {
+            padding: 12px 25px;
+            background-color: #3498db;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.2s;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        button:hover {
+            background-color: #2980b9;
+            transform: translateY(-2px);
+        }
+        #reset-btn {
+            background-color: #e74c3c;
+        }
+        #reset-btn:hover {
+            background-color: #c0392b;
+        }
+        #check-btn {
+            background-color: #2ecc71;
+        }
+        #check-btn:hover {
+            background-color: #27ae60;
+        }
+        #results {
+            display: none;
+            margin-top: 30px;
+            padding: 25px;
+            background-color: #f8f9fa;
+            border-radius: 10px;
+            border-left: 5px solid #2ecc71;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        .correct {
+            color: #27ae60;
+        }
+        .incorrect {
+            color: #e74c3c;
+        }
+        .score {
+            text-align: center;
+            font-size: 1.8rem;
+            font-weight: bold;
+            margin: 20px 0;
+            color: #2c3e50;
+        }
+        .result-item {
+            margin-bottom: 15px;
+            padding: 12px;
+            border-radius: 8px;
+        }
+        .result-correct {
+            background-color: rgba(39, 174, 96, 0.1);
+            border-left: 3px solid #27ae60;
+        }
+        .result-incorrect {
+            background-color: rgba(231, 76, 60, 0.1);
+            border-left: 3px solid #e74c3c;
+        }
+        .progress-bar {
+            height: 10px;
+            background-color: #ecf0f1;
+            border-radius: 5px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+        .progress {
+            height: 100%;
+            background-color: #2ecc71;
+            width: 0%;
+            transition: width 0.5s;
+        }
+        .hint {
+            font-size: 0.85rem;
+            color: #7f8c8d;
+            margin-top: 5px;
+            font-style: italic;
+        }
+        .answer-sheet {
+            margin-top: 30px;
+            padding: 20px;
+            background-color: #f8f9fa;
+            border-radius: 10px;
+            border: 1px solid #ddd;
+        }
+        .answer-item {
+            margin-bottom: 10px;
+            padding: 10px;
+            background-color: white;
+            border-radius: 5px;
+            border-left: 3px solid #3498db;
+        }
+        .answer-number {
+            font-weight: bold;
+            color: #2980b9;
+            margin-right: 5px;
+        }
+        .score-message {
+            text-align: center;
+            font-size: 1.2rem;
+            margin: 15px 0;
+            font-weight: 600;
+        }
+        @media (max-width: 768px) {
+            .container {
+                padding: 15px;
+            }
+            h1 {
+                font-size: 1.8rem;
+            }
+            .buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            button {
+                width: 100%;
+            }
+            .blank-space, .answer-input {
+                width: 150px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🧪 Science Quiz - Standard 6</h1>
+            <p class="subtitle">Fill in the Blanks</p>
+        </header>
+        
+        <!-- Section B: Fill in the Blanks Questions with Answer Inputs -->
+        <div class="section">
+            <h2>Section B: Fill in the Blanks</h2>
+            <p><strong>Instructions:</strong> Write your answers in the boxes below each question.</p>
+            <div id="fill-section"></div>
+        </div>
+        
+        <div class="buttons">
+            <button type="button" id="check-btn">Check Answers</button>
+            <button type="button" id="show-answers-btn">Show All Answers</button>
+            <button type="button" id="reset-btn">Reset Quiz</button>
+        </div>
+        
+        <!-- Answer Sheet -->
+        <div class="answer-sheet">
+            <h2>Answer Sheet</h2>
+            <div id="answer-section"></div>
+        </div>
+        
+        <div id="results">
+            <div class="score">Your Score: <span id="score-value">0</span>/<span id="total-questions">0</span></div>
+            <div class="progress-bar">
+                <div class="progress" id="progress-bar"></div>
+            </div>
+            <div id="score-message"></div>
+            <h2>Detailed Results:</h2>
+            <div id="result-details"></div>
+        </div>
+    </div>
+
+    <script>
+        // Fill in the blanks quiz data
+        const fillData = [
+            {
+                q: "Proteins are also known as __________ foods.",
+                ans: "body building"
+            },
+            {
+                q: "Amla is a good source of vitamin __________.",
+                ans: "C"
+            },
+            {
+                q: "An oiled paper acts as a __________ material.",
+                ans: "translucent"
+            },
+            {
+                q: "The door of a house is made of __________.",
+                ans: "wood"
+            },
+            {
+                "q": "The process of separating Sand from mixture of sand and water is called __________, __________, and __________.",
+                "ans": [
+                    "Sedimentation",
+                    "Decantation",
+                    "Filtration"
+                ]
+            },
+            // {
+            //     q: "The procedure of separating tea leaves from tea is known as __________.",
+            //     hint: "Using a filter to separate solids from liquids",
+            //     ans: "Filtration"
+            // },
+            {
+                q: "The broad green part of a leaf is called __________.",
+                ans: "Lamina"
+            },
+            {
+                q: "Nose and ___________ are made up of cartilage.",
+                ans: "external ear"
+            },
+            {
+                q: "Grape plant is a __________.",
+                ans: "shurb"
+            },
+            {
+                q: "A cockroach has __________ pairs of wings.",
+                ans: "two"
+            },
+            {
+                q: "The spines of a cactus plant are modified into __________.",
+                ans: "leaves"
+            },
+            {
+                q: "In sweet potato the food is stored in a __________ tuber.",
+                ans: "root"
+            },
+            {
+                q: "A mixture of Solute and solvent is called __________.",
+                ans: "Solution"
+            },
+            {
+                q: "Rice is a good source of __________.",
+                ans: "Carbohydrates"
+            },
+            {
+                q: "_________ is caused by the deficiency of Vitamin D.",
+                ans: "Rickets"
+            },
+            {
+                q: "Fishes have a __________ shape.",
+                hint: "A streamlined shape that helps in swimming",
+                ans: "Torpedo"
+            }
+        ];
+
+        // Function to shuffle array (Fisher-Yates algorithm)
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+            return array;
+        }
+
+        // Shuffle fill questions
+        const shuffledFill = shuffleArray([...fillData]);
+
+        // Render fill section with answer inputs
+        const fillSection = document.getElementById('fill-section');
+        shuffledFill.forEach((item, index) => {
+            const questionDiv = document.createElement('div');
+            questionDiv.className = 'question';
+            
+            // Create the question text with an answer input
+            const questionText = document.createElement('p');
+            questionText.innerHTML = `
+                <span class="question-number">${index + 1}.</span> 
+                ${item.q.replace('__________', '<input type="text" class="answer-input" name="answer_' + index + '" placeholder="Write your answer here">')}
+            `;
+            questionDiv.appendChild(questionText);
+            
+            // Add hint if available
+            if (item.hint) {
+                const hintDiv = document.createElement('div');
+                hintDiv.className = 'hint';
+                hintDiv.textContent = `Hint: ${item.hint}`;
+                questionDiv.appendChild(hintDiv);
+            }
+            
+            fillSection.appendChild(questionDiv);
+        });
+
+        // Render answer section
+        const answerSection = document.getElementById('answer-section');
+        shuffledFill.forEach((item, index) => {
+            const answerDiv = document.createElement('div');
+            answerDiv.className = 'answer-item';
+            answerDiv.innerHTML = `<span class="answer-number">${index + 1}.</span> ${item.q.replace('__________', `<strong>${item.ans}</strong>`)}`;
+            answerDiv.style.display = 'none'; // Initially hidden
+            answerSection.appendChild(answerDiv);
+        });
+
+        // Check answers button functionality
+        document.getElementById('check-btn').addEventListener('click', function() {
+            let score = 0;
+            let totalQuestions = 0;
+            const resultDetails = document.getElementById('result-details');
+            resultDetails.innerHTML = '';
+            
+            // Check answers
+            shuffledFill.forEach((item, index) => {
+                totalQuestions++;
+                const userAnswer = document.querySelector(`input[name="answer_${index}"]`).value.trim().toLowerCase();
+                const correctAnswer = item.ans.toLowerCase();
+                
+                const resultItem = document.createElement('div');
+                resultItem.className = 'result-item';
+                
+                if (userAnswer === correctAnswer) {
+                    score++;
+                    resultItem.className += ' result-correct';
+                    resultItem.innerHTML = `
+                        <p class="correct"><strong>Question ${index + 1}: Correct!</strong><br>${item.q.replace('__________', `<strong>${item.ans}</strong>`)}</p>
+                    `;
+                } else {
+                    resultItem.className += ' result-incorrect';
+                    resultItem.innerHTML = `
+                        <p class="incorrect"><strong>Question ${index + 1}: Incorrect.</strong><br>${item.q.replace('__________', `<strong>${item.ans}</strong>`)}</p>
+                        <p><b>Your answer:</b> ${userAnswer || 'Not answered'}</p>
+                    `;
+                }
+                
+                resultDetails.appendChild(resultItem);
+            });
+            
+            // Display results
+            document.getElementById('score-value').textContent = score;
+            document.getElementById('total-questions').textContent = totalQuestions;
+            const percentage = totalQuestions > 0 ? (score / totalQuestions) * 100 : 0;
+            document.getElementById('progress-bar').style.width = `${percentage}%`;
+            
+            // Display score message
+            const scoreMessage = document.getElementById('score-message');
+            if (percentage >= 90) {
+                scoreMessage.innerHTML = '<div class="correct">Excellent! Perfect score!</div>';
+            } else if (percentage >= 70) {
+                scoreMessage.innerHTML = '<div style="color: #f39c12;">Good job! You know most of the answers.</div>';
+            } else if (percentage >= 50) {
+                scoreMessage.innerHTML = '<div style="color: #e67e22;">Fair! Keep studying to improve.</div>';
+            } else {
+                scoreMessage.innerHTML = '<div class="incorrect">Keep studying! Review the concepts and try again.</div>';
+            }
+            
+            document.getElementById('results').style.display = 'block';
+            
+            // Scroll to results
+            document.getElementById('results').scrollIntoView({ behavior: 'smooth' });
+        });
+
+        // Show answers button functionality
+        document.getElementById('show-answers-btn').addEventListener('click', function() {
+            const answerItems = document.querySelectorAll('.answer-item');
+            answerItems.forEach(item => {
+                item.style.display = 'block';
+            });
+            this.textContent = 'Answers Shown';
+            this.disabled = true;
+            this.style.backgroundColor = '#7f8c8d';
+        });
+
+        // Reset button functionality
+        document.getElementById('reset-btn').addEventListener('click', function() {
+            // Clear all answer inputs
+            document.querySelectorAll('.answer-input').forEach(input => {
+                input.value = '';
+            });
+            
+            // Hide answers
+            const answerItems = document.querySelectorAll('.answer-item');
+            answerItems.forEach(item => {
+                item.style.display = 'none';
+            });
+            
+            // Reset show answers button
+            document.getElementById('show-answers-btn').textContent = 'Show All Answers';
+            document.getElementById('show-answers-btn').disabled = false;
+            document.getElementById('show-answers-btn').style.backgroundColor = '#3498db';
+            
+            // Hide results
+            document.getElementById('results').style.display = 'none';
+            
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Computer Revision Quiz - Std 6</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: #f0f8ff;
+            margin: 0;
+            padding: 20px;
+            color: #333;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 10px;
+        }
+        h2 {
+            color: #2980b9;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 5px;
+            margin-top: 30px;
+        }
+        .section {
+            margin-bottom: 30px;
+        }
+        .question {
+            margin-bottom: 20px;
+            padding: 15px;
+            background-color: #f9f9f9;
+            border-radius: 5px;
+            border-left: 4px solid #3498db;
+        }
+        .options label {
+            display: block;
+            margin-bottom: 8px;
+            cursor: pointer;
+        }
+        .fill-blank input {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        .true-false label {
+            display: inline-block;
+            margin-right: 15px;
+            cursor: pointer;
+        }
+        .match-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+        .match-table th, .match-table td {
+            padding: 10px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        .match-table th {
+            background-color: #f2f2f2;
+        }
+        .match-table select {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        button {
+            display: block;
+            width: 200px;
+            margin: 30px auto;
+            padding: 12px;
+            background-color: #3498db;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        button:hover {
+            background-color: #2980b9;
+        }
+        #results {
+            display: none;
+            margin-top: 30px;
+            padding: 20px;
+            background-color: #f9f9f9;
+            border-radius: 5px;
+            border-left: 4px solid #2ecc71;
+        }
+        .correct {
+            color: #27ae60;
+        }
+        .incorrect {
+            color: #e74c3c;
+        }
+        .score {
+            text-align: center;
+            font-size: 24px;
+            font-weight: bold;
+            margin: 20px 0;
+        }
+        .result-item {
+            margin-bottom: 10px;
+            padding: 10px;
+            border-radius: 5px;
+        }
+        .result-correct {
+            background-color: rgba(39, 174, 96, 0.1);
+            border-left: 3px solid #27ae60;
+        }
+        .result-incorrect {
+            background-color: rgba(231, 76, 60, 0.1);
+            border-left: 3px solid #e74c3c;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🧠 Computer Revision Quiz – Std 6</h1>
+        
+        <form id="quiz-form">
+            <!-- Section A: Multiple Choice -->
+            <div class="section">
+                <h2>Section A: Multiple Choice (Choose the correct option)</h2>
+                <div id="mcq-section"></div>
+            </div>
+            
+            <!-- Section B: Fill in the Blanks -->
+            <div class="section">
+                <h2>Section B: Fill in the Blanks</h2>
+                <div id="fill-section"></div>
+            </div>
+            
+            <!-- Section C: True or False -->
+            <div class="section">
+                <h2>Section C: True or False</h2>
+                <div id="tf-section"></div>
+            </div>
+            
+            <!-- Section D: Match the Following -->
+            <div class="section">
+                <h2>Section D: Match the Following</h2>
+                <p>Match Column A with Column B:</p>
+                <div id="match-section"></div>
+            </div>
+            
+            <button type="button" id="submit-btn">Submit Quiz</button>
+        </form>
+        
+        <div id="results">
+            <div class="score">Your Score: <span id="score-value">0</span>/<span id="total-questions">0</span></div>
+            <h2>Results:</h2>
+            <div id="result-details"></div>
+        </div>
+    </div>
+
+    <script>
+        // Quiz data with scrambled questions
+        const quizData = {
+            mcq: [
+                {q: "A ______ is an electronic machine that does exactly as it is told.", opts:["Computer","Video Game","Mobile","Remote"], ans:0},
+                {q: "The ENIAC was built using:", opts:["Transistor","Microprocessor","Vacuum tubes","ICs"], ans:2},
+                {q: "______ computers are used in weather forecasting.", opts:["Super","Mainframe","Mini","PCs"], ans:0},
+                {q: "Who is known as the father of the modern-day computer?", opts:["Charles Babbage","Blaise Pascal","Jon Von Pascal","William"], ans:0},
+                {q: "______ generation computers were called personal computers.", opts:["Fifth","First","Third","Fourth"], ans:0},
+                {q: "A group of files of similar type is called a:", opts:["Folder","Directory","File","Menu"], ans:0},
+                {q: "Shortcut key to rename a file/folder:", opts:["CTRL+1","F1","F3","F2"], ans:3},
+                {q: "A files that is Deleted is sent to:", opts:["Folder","Trash","Dustbin","Sub Folder"], ans:1},
+                {q: "Default file browser in Ubuntu:", opts:["Notorious","Notirus","Nautilus","Nautirus"], ans:2},
+                {q: "Cut, copy, paste tools are found in the ______ menu.", opts:["File","Edit","Tools","All of these"], ans:1},
+                {q: "Full form of PC:", opts:["Portable Computer","Personal Computer","Private Computer","All of these"], ans:1},
+                {q: "ENIAC was invented in:", opts:["1964","1946","1942","1947"], ans:1},
+                {q: "In 1822, Charles Babbage designed a model called:", opts:["Abacus","Differences Engine","Analytical Engine","ENIAC"], ans:1},
+                {q: "______ computers are used in large industries.", opts:["Mini","Mainframe","PCs","Super Computer"], ans:1},
+                {q: "Initially, computers were used to perform big and complex:", opts:["Games","Areas","Calculations","All of these"], ans:2},
+                {q: "Fourth generation computers used large scale ICs called:", opts:["ICs","Cls","Sis","Als"], ans:0},
+                {q: "CTRL + C is used for:", opts:["Cut","Paste","Copy","All of these"], ans:2},
+                {q: "CTRL + V is used for:", opts:["Cut","Paste","Copy","All of these"], ans:1},
+                {q: "Which gives only one copy of the object?", opts:["Cut","Paste","Copy","All of these"], ans:0},
+                {q: "DVD stands for:", opts:["Digital Video Disk","Double Video Disk","Digital Versatile Disk","All of these"], ans:0}
+            ],
+            fill: [
+                {q:"______ is the earliest calculating device.", ans:["Abacus"]},
+                {q:"In ______ I.P,Eckert and John W. Mouchly invented gaint ENIAC Machine.", ans:["1946"]},
+                {q:"Press ______ key to remove selected files.", ans:["Delete","delete"]},
+                {q:"Shortcut key for cut: ______", ans:["Ctrl+X", "Ctrl+x","ctrl+x"]},
+                {q:"Computer has ______ features.", ans:["6", "Six"]},
+                {q:"Top bar in Ubuntu is called ______", ans:["Top Panel", "top panel"]},
+                {q:"Right-clicking brings up ______ menu.", ans:["context menu", "Context Menu"]},
+                {q:"There are ______ major components of GNOME desktop screen.", ans:["3", "Three"]},
+                {q:"Shortcut key for copy: ______", ans:["Ctrl+C", "Ctrl C", "ctrl+c"]},
+                {q:"Music folder inside thr user's ______ directory can be used to store music file.", ans:["Home", "Home Directory", "home"]},
+                {q:"Ubuntu provides desktop managers including ______", ans:["GNOME","gnome"]},
+                {q:"The Notification area appears on the ______ side of top panel.", ans:["Right", "Right Side","right"]},
+                {q:"The Horizontal bar at the bottom of the UBUNTU screen is Known as ______", ans:["Bottom Panel","bottom panel"]},
+                {q:"The entred Area between top and bottom panels it is called ______", ans:["Desktop","desktop"]},
+                {q:"____ stands for Command Line Interface", ans:["CLI","cli"]},
+                {q:"____ stands for Graphical User Interface", ans:["GUI","gui"]},
+                {q:"The Right most item on top panel is ______ menu.", ans:["session", "Session"]},
+                {q:"A shortcut key ___________ is used to Lock the computer.", ans:["CTRL+ALT+L","ctrl+alt+l"]},
+                {q:"____ is also known as serval desktop manager.", ans:["KDE", "kde"]},
+                {q:"Create a directory means create a ______", ans:["Folder", "folder"]}
+            ],
+            tf: [
+                {q:"The First generation computers used transistors.", ans:false},
+                {q:"Fourth generation computers used Large Scale ICs called VLSI.", ans:true},
+                {q:"Blaise Pascal developed the first basic calculator.", ans:false},
+                {q:"Pascalline was the first basic calculator which could do only limited tasks.", ans:true},
+                {q:"Charles Babbage designed the Analytical Engine.", ans:true},
+                {q:"The ENIAC built used transistors.", ans:false},
+                {q:"The ENIAC had 18000 vacuum tubes.", ans:true},
+                {q:"The Vacuum tubes were used in first generation computers.", ans:true},
+                {q:"A Collection of data,stored as one unit is called a file.", ans:true},
+                {q:"The First screen of computer to start is called Desktop screen.", ans:true},
+                {q:"F3 function key is used to rename files.", ans:false},
+                {q:"Trash is store deleted files of folder.", ans:true},
+                {q:"Computers used to play Games,Listen Music,Watch Movies and Cartoons.", ans:true},
+                {q:"Third generation computers used Large scale and VLSI.", ans:false},
+                {q:"ENIAC had save card Input and Output.", ans:true},
+                {q:"Trash of the following folder acts as a dustbin.", ans:true},
+                {q:"Terminal is used for Command Line Interface.", ans:true},
+                {q:"Download folder is used for download from internet.", ans:true},
+                {q:"The Guest session option provides a session meant for permenent user.", ans:false},
+                {q:"Mozilla Firefox,Gwibber Social Client etc that can be used with net.", ans:true}
+            ],
+            match: [
+                {left:"Folder", ans:"a"},
+                {left:"File", ans:"b"},
+                {left:"Picture", ans:"c"},
+                {left:"Home Folder", ans:"d"},
+                {left:"PC", ans:"e"},
+                {left:"VLSI", ans:"f"},
+                {left:"ICs", ans:"g"},
+                {left:"Transistor", ans:"h"},
+                {left:"Vacuum Tube", ans:"i"},
+                {left:"AI", ans:"j"}
+            ]
+        };
+
+        // Function to shuffle array (Fisher-Yates algorithm)
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+            return array;
+        }
+
+        // Shuffle questions in each section
+        const shuffledMCQ = shuffleArray([...quizData.mcq]);
+        const shuffledFill = shuffleArray([...quizData.fill]);
+        const shuffledTF = shuffleArray([...quizData.tf]);
+        const shuffledMatch = shuffleArray([...quizData.match]);
+
+        // Render MCQ section
+        const mcqSection = document.getElementById('mcq-section');
+        shuffledMCQ.forEach((item, index) => {
+            const questionDiv = document.createElement('div');
+            questionDiv.className = 'question';
+            questionDiv.innerHTML = `<p>${index + 1}. ${item.q}</p>`;
+            
+            const optionsDiv = document.createElement('div');
+            optionsDiv.className = 'options';
+            
+            item.opts.forEach((option, optIndex) => {
+                const label = document.createElement('label');
+                label.innerHTML = `<input type="radio" name="mcq_${index}" value="${optIndex}"> ${String.fromCharCode(97 + optIndex)}) ${option}`;
+                optionsDiv.appendChild(label);
+            });
+            
+            questionDiv.appendChild(optionsDiv);
+            mcqSection.appendChild(questionDiv);
+        });
+
+        // Render Fill in the Blanks section
+        const fillSection = document.getElementById('fill-section');
+        shuffledFill.forEach((item, index) => {
+            const questionDiv = document.createElement('div');
+            questionDiv.className = 'question fill-blank';
+            questionDiv.innerHTML = `
+                <p>${index + 1}. ${item.q}</p>
+                <input type="text" name="fill_${index}" placeholder="Type your answer here">
+            `;
+            fillSection.appendChild(questionDiv);
+        });
+
+        // Render True/False section
+        const tfSection = document.getElementById('tf-section');
+        shuffledTF.forEach((item, index) => {
+            const questionDiv = document.createElement('div');
+            questionDiv.className = 'question true-false';
+            questionDiv.innerHTML = `
+                <p>${index + 1}. ${item.q}</p>
+                <label><input type="radio" name="tf_${index}" value="true"> True</label>
+                <label><input type="radio" name="tf_${index}" value="false"> False</label>
+            `;
+            tfSection.appendChild(questionDiv);
+        });
+
+        // Render Matching section
+        const matchSection = document.getElementById('match-section');
+        const matchOptions = [
+            {key: "a", value: "A group of files of similar type"},
+            {key: "b", value: "A collection of data"},
+            {key: "c", value: "Folder inside user's home directory"},
+            {key: "d", value: "Opens logged-in user's directory"},
+            {key: "e", value: "Personal Computer"},
+            {key: "f", value: "Very Large Scale Integration"},
+            {key: "g", value: "Integrated Circuit"},
+            {key: "h", value: "Second Generation"},
+            {key: "i", value: "First Generation"},
+            {key: "j", value: "Artificial Intelligence"}
+        ];
+        
+        const table = document.createElement('table');
+        table.className = 'match-table';
+        
+        // Table header
+        const headerRow = document.createElement('tr');
+        headerRow.innerHTML = '<th>Column A</th><th>Column B</th>';
+        table.appendChild(headerRow);
+        
+        // Table rows
+        shuffledMatch.forEach((item, index) => {
+            const row = document.createElement('tr');
+            
+            const leftCell = document.createElement('td');
+            leftCell.textContent = `${index + 1}. ${item.left}`;
+            
+            const rightCell = document.createElement('td');
+            const select = document.createElement('select');
+            select.name = `match_${index}`;
+            
+            // Add default option
+            const defaultOption = document.createElement('option');
+            defaultOption.value = "";
+            defaultOption.textContent = "-- Select Match --";
+            select.appendChild(defaultOption);
+            
+            // Add all options
+            matchOptions.forEach(option => {
+                const optionElement = document.createElement('option');
+                optionElement.value = option.key;
+                optionElement.textContent = `${option.key}) ${option.value}`;
+                select.appendChild(optionElement);
+            });
+            
+            rightCell.appendChild(select);
+            row.appendChild(leftCell);
+            row.appendChild(rightCell);
+            table.appendChild(row);
+        });
+        
+        matchSection.appendChild(table);
+
+        // Submit button functionality
+        document.getElementById('submit-btn').addEventListener('click', function() {
+            let score = 0;
+            let totalQuestions = 0;
+            const resultDetails = document.getElementById('result-details');
+            resultDetails.innerHTML = '';
+            
+            // Check MCQ answers
+            shuffledMCQ.forEach((item, index) => {
+                totalQuestions++;
+                const selectedOption = document.querySelector(`input[name="mcq_${index}"]:checked`);
+                const userAnswer = selectedOption ? parseInt(selectedOption.value) : null;
+                
+                const resultItem = document.createElement('div');
+                resultItem.className = 'result-item';
+                
+                if (userAnswer === item.ans) {
+                    score++;
+                    resultItem.className += ' result-correct';
+                    resultItem.innerHTML = `<p class="correct"><strong>MCQ ${index + 1}:</strong> Correct! ${item.q}</p>`;
+                } else {
+                    resultItem.className += ' result-incorrect';
+                    const correctAnswer = item.opts[item.ans];
+                    resultItem.innerHTML = `<p class="incorrect"><strong>MCQ ${index + 1}:</strong> Incorrect. ${item.q}<br>
+                    Your answer: ${selectedOption ? item.opts[userAnswer] : 'Not answered'}<br>
+                    Correct answer: ${correctAnswer}</p>`;
+                }
+                
+                resultDetails.appendChild(resultItem);
+            });
+            
+            // Check Fill in the Blanks answers
+            shuffledFill.forEach((item, index) => {
+                totalQuestions++;
+                const input = document.querySelector(`input[name="fill_${index}"]`);
+                const userAnswer = input.value.trim().toLowerCase();
+                const isCorrect = item.ans.some(answer => 
+                    answer.toLowerCase() === userAnswer
+                );
+                
+                const resultItem = document.createElement('div');
+                resultItem.className = 'result-item';
+                
+                if (isCorrect) {
+                    score++;
+                    resultItem.className += ' result-correct';
+                    resultItem.innerHTML = `<p class="correct"><strong>Fill ${index + 1}:</strong> Correct! ${item.q}</p>`;
+                } else {
+                    resultItem.className += ' result-incorrect';
+                    resultItem.innerHTML = `<p class="incorrect"><strong>Fill ${index + 1}:</strong> Incorrect. ${item.q}<br>
+                    Your answer: ${userAnswer || 'Not answered'}<br>
+                    Correct answer(s): ${item.ans.join(', ')}</p>`;
+                }
+                
+                resultDetails.appendChild(resultItem);
+            });
+            
+            // Check True/False answers
+            shuffledTF.forEach((item, index) => {
+                totalQuestions++;
+                const selectedOption = document.querySelector(`input[name="tf_${index}"]:checked`);
+                const userAnswer = selectedOption ? selectedOption.value === 'true' : null;
+                
+                const resultItem = document.createElement('div');
+                resultItem.className = 'result-item';
+                
+                if (userAnswer === item.ans) {
+                    score++;
+                    resultItem.className += ' result-correct';
+                    resultItem.innerHTML = `<p class="correct"><strong>True/False ${index + 1}:</strong> Correct! ${item.q}</p>`;
+                } else {
+                    resultItem.className += ' result-incorrect';
+                    resultItem.innerHTML = `<p class="incorrect"><strong>True/False ${index + 1}:</strong> Incorrect. ${item.q}<br>
+                    Your answer: ${userAnswer === null ? 'Not answered' : (userAnswer ? 'True' : 'False')}<br>
+                    Correct answer: ${item.ans ? 'True' : 'False'}</p>`;
+                }
+                
+                resultDetails.appendChild(resultItem);
+            });
+            
+            // Check Matching answers
+            shuffledMatch.forEach((item, index) => {
+                totalQuestions++;
+                const select = document.querySelector(`select[name="match_${index}"]`);
+                const userAnswer = select.value;
+                
+                const resultItem = document.createElement('div');
+                resultItem.className = 'result-item';
+                
+                if (userAnswer === item.ans) {
+                    score++;
+                    resultItem.className += ' result-correct';
+                    resultItem.innerHTML = `<p class="correct"><strong>Match ${index + 1}:</strong> Correct! ${item.left}</p>`;
+                } else {
+                    resultItem.className += ' result-incorrect';
+                    const correctOption = matchOptions.find(opt => opt.key === item.ans);
+                    resultItem.innerHTML = `<p class="incorrect"><strong>Match ${index + 1}:</strong> Incorrect. ${item.left}<br>
+                    Your answer: ${userAnswer || 'Not answered'}<br>
+                    Correct answer: ${item.ans}) ${correctOption.value}</p>`;
+                }
+                
+                resultDetails.appendChild(resultItem);
+            });
+            
+            // Display results
+            document.getElementById('score-value').textContent = score;
+            document.getElementById('total-questions').textContent = totalQuestions;
+            document.getElementById('results').style.display = 'block';
+            
+            // Scroll to results
+            document.getElementById('results').scrollIntoView({ behavior: 'smooth' });
+        });
+    </script>
+</body>
+</html>

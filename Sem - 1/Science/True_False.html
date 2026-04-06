@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Science Quiz - True or False</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background: linear-gradient(135deg, #e3f2fd, #f3e5f5);
+            margin: 0;
+            padding: 20px;
+            color: #333;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #3498db;
+        }
+        h1 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-size: 2.2rem;
+        }
+        .subtitle {
+            color: #7f8c8d;
+            font-size: 1.1rem;
+        }
+        h2 {
+            color: #2980b9;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 8px;
+            margin-top: 30px;
+            font-size: 1.5rem;
+        }
+        .section {
+            margin-bottom: 30px;
+            padding: 20px;
+            background-color: #f8f9fa;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+        .question {
+            margin-bottom: 20px;
+            padding: 15px;
+            background-color: white;
+            border-radius: 8px;
+            border-left: 5px solid #3498db;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+            transition: transform 0.2s;
+        }
+        .question:hover {
+            transform: translateY(-3px);
+        }
+        .question-number {
+            font-weight: bold;
+            color: #2980b9;
+            margin-right: 5px;
+        }
+        .options {
+            display: flex;
+            gap: 15px;
+            margin-top: 10px;
+        }
+        .option {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            padding: 8px 15px;
+            border-radius: 5px;
+            transition: background-color 0.2s;
+        }
+        .option:hover {
+            background-color: #f1f8ff;
+        }
+        .option input {
+            margin-right: 8px;
+        }
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 30px;
+        }
+        button {
+            padding: 12px 25px;
+            background-color: #3498db;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.2s;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        button:hover {
+            background-color: #2980b9;
+            transform: translateY(-2px);
+        }
+        #reset-btn {
+            background-color: #e74c3c;
+        }
+        #reset-btn:hover {
+            background-color: #c0392b;
+        }
+        #results {
+            display: none;
+            margin-top: 30px;
+            padding: 25px;
+            background-color: #f8f9fa;
+            border-radius: 10px;
+            border-left: 5px solid #2ecc71;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        .correct {
+            color: #27ae60;
+        }
+        .incorrect {
+            color: #e74c3c;
+        }
+        .score {
+            text-align: center;
+            font-size: 1.8rem;
+            font-weight: bold;
+            margin: 20px 0;
+            color: #2c3e50;
+        }
+        .result-item {
+            margin-bottom: 15px;
+            padding: 12px;
+            border-radius: 8px;
+        }
+        .result-correct {
+            background-color: rgba(39, 174, 96, 0.1);
+            border-left: 3px solid #27ae60;
+        }
+        .result-incorrect {
+            background-color: rgba(231, 76, 60, 0.1);
+            border-left: 3px solid #e74c3c;
+        }
+        .progress-bar {
+            height: 10px;
+            background-color: #ecf0f1;
+            border-radius: 5px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+        .progress {
+            height: 100%;
+            background-color: #2ecc71;
+            width: 0%;
+            transition: width 0.5s;
+        }
+        .explanation {
+            font-size: 0.9rem;
+            color: #7f8c8d;
+            margin-top: 8px;
+            font-style: italic;
+        }
+        .score-message {
+            text-align: center;
+            font-size: 1.2rem;
+            margin: 15px 0;
+            font-weight: 600;
+        }
+        @media (max-width: 768px) {
+            .container {
+                padding: 15px;
+            }
+            h1 {
+                font-size: 1.8rem;
+            }
+            .buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            button {
+                width: 100%;
+            }
+            .options {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🧪 Science Quiz - Standard 6</h1>
+            <p class="subtitle">True or False Questions</p>
+        </header>
+        
+        <form id="quiz-form">
+            <!-- Section A: True or False -->
+            <div class="section">
+                <h2>Section A: True or False</h2>
+                <div id="tf-section"></div>
+            </div>
+            
+            <div class="buttons">
+                <button type="button" id="submit-btn">Submit Quiz</button>
+                <button type="button" id="reset-btn">Reset Quiz</button>
+            </div>
+        </form>
+        
+        <div id="results">
+            <div class="score">Your Score: <span id="score-value">0</span>/<span id="total-questions">0</span></div>
+            <div class="progress-bar">
+                <div class="progress" id="progress-bar"></div>
+            </div>
+            <div id="score-message"></div>
+            <h2>Detailed Results:</h2>
+            <div id="result-details"></div>
+        </div>
+    </div>
+
+    <script>
+        // True or False quiz data
+        const tfData = [
+            {
+                q: "Sugar and starch are proteins.",
+                ans: false,
+                explanation: "Sugar and starch are carbohydrates, not proteins."
+            },
+            {
+                q: "Iodine solution is yellow in colour.",
+                ans: true,
+                explanation: "A low-concentration iodine solution in water is yellow"
+            },
+            {
+                q: "All objects are made up of only one kind of material.",
+                ans: false,
+                explanation: "Many objects are made up of multiple materials."
+            },
+            {
+                q: "Mud settles down in water.",
+                ans: true,
+                explanation: "Mud particles are heavier than water and settle down due to gravity."
+            },
+            {
+                q: "Petrol is miscible with water.",
+                ans: false,
+                explanation: "Petrol is immiscible with water and forms separate layers."
+            },
+            {
+                q: "China rose plant is a herb.",
+                ans: false,
+                explanation: "China rose is a shrub, not a herb."
+            },
+            {
+                q: "The stem absorbs water and minerals from the ground.",
+                ans: false,
+                explanation: "Roots absorb water and minerals; the stem transports them."
+            },
+            {
+                q: "Anther is a part of the pistil.",
+                ans: false,
+                explanation: "Anther is part of the stamen (male reproductive part), not the pistil."
+            },
+            {
+                q: "The bones of birds are hollow.",
+                ans: true,
+                explanation: "Birds have hollow bones to make their bodies lighter for flying."
+            },
+            {
+                q: "The skull is made up of a single bone.",
+                ans: false,
+                explanation: "The skull is made up of multiple bones joined together."
+            },
+            {
+                q: "The substance that gets dissolved in a liquid is called solvent.",
+                ans: false,
+                explanation: "The substance that gets dissolved is called solute; the liquid is solvent."
+            },
+            {
+                q: "Husk is heavier than grain.",
+                ans: false,
+                explanation: "Husk is lighter than grain, which is why winnowing works."
+            },
+            {
+                q: "Two liquids cannot be separated.",
+                ans: false,
+                explanation: "Two liquids can be separated using methods like distillation or separating funnel."
+            },
+            {
+                q: "The cartilages are harder than bones.",
+                ans: false,
+                explanation: "Cartilages are softer and more flexible than bones."
+            },
+            {
+                q: "Gold is a metal.",
+                ans: true,
+                explanation: "Gold is a precious metal with high lustre and conductivity."
+            },
+            {
+                q: "Metals have lustre.",
+                ans: true,
+                explanation: "Most metals have a characteristic shiny appearance called metallic lustre."
+            },
+            {
+                q: "Obesity is a deficiency disease.",
+                ans: false,
+                explanation: "Obesity is caused by overnutrition, not deficiency."
+            },
+            {
+                q: "Vitamin A keeps our eyes and skin healthy.",
+                ans: true,
+                explanation: "Vitamin A is essential for good vision and healthy skin."
+            }
+        ];
+
+        // Function to shuffle array (Fisher-Yates algorithm)
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+            return array;
+        }
+
+        // Shuffle True/False questions
+        const shuffledTF = shuffleArray([...tfData]);
+
+        // Render True/False section
+        const tfSection = document.getElementById('tf-section');
+        shuffledTF.forEach((item, index) => {
+            const questionDiv = document.createElement('div');
+            questionDiv.className = 'question';
+            
+            const questionText = document.createElement('p');
+            questionText.innerHTML = `<span class="question-number">${index + 1}.</span> ${item.q}`;
+            questionDiv.appendChild(questionText);
+            
+            const optionsDiv = document.createElement('div');
+            optionsDiv.className = 'options';
+            
+            // True option
+            const trueOption = document.createElement('label');
+            trueOption.className = 'option';
+            trueOption.innerHTML = `<input type="radio" name="tf_${index}" value="true"> True`;
+            optionsDiv.appendChild(trueOption);
+            
+            // False option
+            const falseOption = document.createElement('label');
+            falseOption.className = 'option';
+            falseOption.innerHTML = `<input type="radio" name="tf_${index}" value="false"> False`;
+            optionsDiv.appendChild(falseOption);
+            
+            questionDiv.appendChild(optionsDiv);
+            tfSection.appendChild(questionDiv);
+        });
+
+        // Submit button functionality
+        document.getElementById('submit-btn').addEventListener('click', function() {
+            let score = 0;
+            let totalQuestions = 0;
+            const resultDetails = document.getElementById('result-details');
+            resultDetails.innerHTML = '';
+            
+            // Check True/False answers
+            shuffledTF.forEach((item, index) => {
+                totalQuestions++;
+                const selectedOption = document.querySelector(`input[name="tf_${index}"]:checked`);
+                const userAnswer = selectedOption ? (selectedOption.value === 'true') : null;
+                
+                const resultItem = document.createElement('div');
+                resultItem.className = 'result-item';
+                
+                if (userAnswer === item.ans) {
+                    score++;
+                    resultItem.className += ' result-correct';
+                    resultItem.innerHTML = `
+                        <p class="correct"><strong>Question ${index + 1}: Correct!</strong><br>${item.q}</p>
+                        <div class="explanation">${item.explanation}</div>
+                    `;
+                } else {
+                    resultItem.className += ' result-incorrect';
+                    const correctAnswerText = item.ans ? 'True' : 'False';
+                    resultItem.innerHTML = `
+                        <p class="incorrect"><strong>Question ${index + 1}: Incorrect.</strong><br>${item.q}</p>
+                        <div class="explanation"><b>Your answer:</b> ${selectedOption ? (userAnswer ? 'True' : 'False') : 'Not answered'}<br>
+                        <b>Correct answer:</b> ${correctAnswerText}<br>
+                        ${item.explanation}</div>
+                    `;
+                }
+                
+                resultDetails.appendChild(resultItem);
+            });
+            
+            // Display results
+            document.getElementById('score-value').textContent = score;
+            document.getElementById('total-questions').textContent = totalQuestions;
+            const percentage = totalQuestions > 0 ? (score / totalQuestions) * 100 : 0;
+            document.getElementById('progress-bar').style.width = `${percentage}%`;
+            
+            // Display score message
+            const scoreMessage = document.getElementById('score-message');
+            if (percentage >= 90) {
+                scoreMessage.innerHTML = '<div class="correct">Excellent! You have a great understanding of science concepts!</div>';
+            } else if (percentage >= 70) {
+                scoreMessage.innerHTML = '<div style="color: #f39c12;">Good job! You know most of the concepts.</div>';
+            } else if (percentage >= 50) {
+                scoreMessage.innerHTML = '<div style="color: #e67e22;">Fair! Keep studying to improve your knowledge.</div>';
+            } else {
+                scoreMessage.innerHTML = '<div class="incorrect">Keep studying! Review the concepts and try again.</div>';
+            }
+            
+            document.getElementById('results').style.display = 'block';
+            
+            // Scroll to results
+            document.getElementById('results').scrollIntoView({ behavior: 'smooth' });
+        });
+
+        // Reset button functionality
+        document.getElementById('reset-btn').addEventListener('click', function() {
+            document.getElementById('quiz-form').reset();
+            document.getElementById('results').style.display = 'none';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    </script>
+</body>
+</html>
